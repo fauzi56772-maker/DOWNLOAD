@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DOWNLOAD - Unduh Video, Musik, Gambar, dan File Dalam Satu Tempat" />
+  <title>DOWNLOAD — Unduh Apa Saja, Kapan Saja</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ NOTIFICATION ═══ -->
+<div id="notif-container"></div>
+
+<!-- ═══════════════════════════════════════════════════════ NAVBAR ══════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" onclick="showPage('home')">
+      <span class="logo-icon"><i class="fa-solid fa-arrow-down-to-bracket"></i></span>
+      <span class="logo-text">DOWNLOAD</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Beranda</a>
+      <a href="#" onclick="showPage('downloader')" class="nav-link" data-page="downloader">Unduh</a>
+      <a href="#" onclick="showPage('pricing')" class="nav-link" data-page="pricing">Harga</a>
+      <a href="#" onclick="showPage('faq')" class="nav-link" data-page="faq">FAQ</a>
+      <a href="#" onclick="showPage('about')" class="nav-link" data-page="about">Tentang</a>
+      <a href="#" onclick="showPage('contact')" class="nav-link" data-page="contact">Kontak</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon" id="langToggle" title="Ganti Bahasa" onclick="toggleLang()">
+        <i class="fa-solid fa-globe"></i>
+        <span id="langLabel">ID</span>
+      </button>
+      <button class="btn-icon" id="themeToggle" title="Ganti Tema" onclick="toggleTheme()">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+      <div id="authButtons">
+        <button class="btn btn-ghost" onclick="showModal('loginModal')">Masuk</button>
+        <button class="btn btn-primary" onclick="showModal('registerModal')">Daftar</button>
+      </div>
+      <div id="userMenu" class="user-menu hidden">
+        <div class="user-avatar" onclick="toggleUserDropdown()" id="userAvatar">
+          <span id="userInitial">U</span>
+        </div>
+        <div class="user-dropdown hidden" id="userDropdown">
+          <div class="dropdown-header">
+            <span id="dropdownName">User</span>
+            <span class="credit-badge"><i class="fa-solid fa-coins"></i> <span id="dropdownCredits">500</span></span>
+          </div>
+          <a href="#" onclick="showPage('dashboard'); closeDropdown()"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+          <a href="#" onclick="showPage('profile'); closeDropdown()"><i class="fa-solid fa-user"></i> Profil</a>
+          <a href="#" onclick="showPage('history'); closeDropdown()"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</a>
+          <a href="#" onclick="showPage('bookmark'); closeDropdown()"><i class="fa-solid fa-bookmark"></i> Bookmark</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" onclick="logout()" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
+        </div>
+      </div>
+      <button class="btn-icon hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ MOBILE MENU ═════ -->
+<div class="mobile-menu hidden" id="mobileMenu">
+  <a href="#" onclick="showPage('home'); closeMobileMenu()"><i class="fa-solid fa-house"></i> Beranda</a>
+  <a href="#" onclick="showPage('downloader'); closeMobileMenu()"><i class="fa-solid fa-download"></i> Unduh</a>
+  <a href="#" onclick="showPage('pricing'); closeMobileMenu()"><i class="fa-solid fa-tag"></i> Harga</a>
+  <a href="#" onclick="showPage('faq'); closeMobileMenu()"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+  <a href="#" onclick="showPage('about'); closeMobileMenu()"><i class="fa-solid fa-info-circle"></i> Tentang</a>
+  <a href="#" onclick="showPage('contact'); closeMobileMenu()"><i class="fa-solid fa-envelope"></i> Kontak</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ MAIN WRAPPER ════ -->
+<main id="appMain">
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: HOME ━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="page active" id="page-home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-orb orb1"></div>
+        <div class="hero-orb orb2"></div>
+        <div class="hero-orb orb3"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-badge"><i class="fa-solid fa-bolt"></i> <span data-i18n="heroBadge">Platform Unduhan #1 Indonesia</span></div>
+        <h1 class="hero-title" data-i18n="heroTitle">Unduh Video, Musik,<br/><span class="gradient-text">Gambar & File</span><br/>Dalam Satu Tempat</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">Tempel link dari YouTube, TikTok, Instagram, dan 10+ platform lainnya. Unduh dalam hitungan detik dengan kualitas terbaik.</p>
+        <div class="hero-quick-input">
+          <div class="quick-input-wrap">
+            <i class="fa-solid fa-link quick-icon"></i>
+            <input type="url" id="heroInput" placeholder="Tempel link video, gambar, atau file di sini..." class="quick-input" />
+            <button class="btn btn-primary btn-hero" onclick="heroGenerate()">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btnGenerate">Generate</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-platforms">
+          <span class="platform-chip"><i class="fa-brands fa-youtube"></i> YouTube</span>
+          <span class="platform-chip"><i class="fa-brands fa-tiktok"></i> TikTok</span>
+          <span class="platform-chip"><i class="fa-brands fa-instagram"></i> Instagram</span>
+          <span class="platform-chip"><i class="fa-brands fa-facebook"></i> Facebook</span>
+          <span class="platform-chip"><i class="fa-brands fa-x-twitter"></i> X</span>
+          <span class="platform-chip"><i class="fa-brands fa-pinterest"></i> Pinterest</span>
+          <span class="platform-chip">+ 7 Lainnya</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="stats-bar">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <span class="stat-number" data-target="12500000">0</span>
+          <span class="stat-label" data-i18n="statDownloads">Total Unduhan</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="850000">0</span>
+          <span class="stat-label" data-i18n="statUsers">Pengguna Aktif</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="13">0</span>
+          <span class="stat-label" data-i18n="statPlatforms">Platform Didukung</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="99">0</span>
+          <span class="stat-label" data-i18n="statUptime">% Uptime</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="featTitle">Semua yang Kamu Butuhkan</h2>
+          <p data-i18n="featSubtitle">Satu platform untuk semua kebutuhan unduhan konten digital kamu</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card" onclick="showPage('downloader'); setTab('video')">
+            <div class="feature-icon video-icon"><i class="fa-solid fa-film"></i></div>
+            <h3 data-i18n="featVideo">Download Video</h3>
+            <p data-i18n="featVideoDesc">Unduh video dari 13 platform populer dalam kualitas hingga 4K. Pilih format MP4 atau ekstrak audio.</p>
+            <div class="feature-platforms">
+              <i class="fa-brands fa-youtube" title="YouTube"></i>
+              <i class="fa-brands fa-tiktok" title="TikTok"></i>
+              <i class="fa-brands fa-instagram" title="Instagram"></i>
+              <i class="fa-brands fa-facebook" title="Facebook"></i>
+              <i class="fa-brands fa-x-twitter" title="X"></i>
+            </div>
+            <span class="feature-cta">Mulai Unduh <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="feature-card" onclick="showPage('downloader'); setTab('audio')">
+            <div class="feature-icon audio-icon"><i class="fa-solid fa-music"></i></div>
+            <h3 data-i18n="featAudio">Download Audio</h3>
+            <p data-i18n="featAudioDesc">Ekstrak audio dalam format MP3, WAV, atau FLAC dengan bitrate hingga 320kbps berkualitas studio.</p>
+            <div class="feature-platforms">
+              <i class="fa-brands fa-youtube" title="YouTube"></i>
+              <i class="fa-brands fa-tiktok" title="TikTok"></i>
+              <i class="fa-brands fa-soundcloud" title="SoundCloud"></i>
+            </div>
+            <span class="feature-cta">Mulai Unduh <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="feature-card" onclick="showPage('downloader'); setTab('image')">
+            <div class="feature-icon image-icon"><i class="fa-solid fa-image"></i></div>
+            <h3 data-i18n="featImage">Download Gambar</h3>
+            <p data-i18n="featImageDesc">Simpan gambar resolusi tinggi dari Instagram, Pinterest, X, dan Facebook dalam format JPG, PNG, atau WEBP.</p>
+            <div class="feature-platforms">
+              <i class="fa-brands fa-instagram" title="Instagram"></i>
+              <i class="fa-brands fa-pinterest" title="Pinterest"></i>
+              <i class="fa-brands fa-x-twitter" title="X"></i>
+            </div>
+            <span class="feature-cta">Mulai Unduh <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="feature-card" onclick="showPage('downloader'); setTab('document')">
+            <div class="feature-icon doc-icon"><i class="fa-solid fa-file-lines"></i></div>
+            <h3 data-i18n="featDoc">Download Dokumen</h3>
+            <p data-i18n="featDocDesc">Unduh dokumen PDF, DOCX, PPTX, XLSX, dan arsip ZIP langsung dari berbagai sumber online.</p>
+            <div class="feature-platforms">
+              <i class="fa-solid fa-file-pdf" title="PDF"></i>
+              <i class="fa-solid fa-file-word" title="DOCX"></i>
+              <i class="fa-solid fa-file-excel" title="XLSX"></i>
+            </div>
+            <span class="feature-cta">Mulai Unduh <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="howTitle">Cara Penggunaan</h2>
+          <p data-i18n="howSubtitle">Hanya 3 langkah mudah untuk mengunduh konten favoritmu</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon"><i class="fa-solid fa-paste"></i></div>
+            <h3 data-i18n="step1Title">Tempel Link</h3>
+            <p data-i18n="step1Desc">Salin URL dari platform manapun dan tempel ke kolom input di halaman unduhan.</p>
+          </div>
+          <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3 data-i18n="step2Title">Klik Generate</h3>
+            <p data-i18n="step2Desc">Sistem kami membaca informasi file secara otomatis dan menampilkan pratinjau.</p>
+          </div>
+          <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon"><i class="fa-solid fa-download"></i></div>
+            <h3 data-i18n="step3Title">Pilih & Unduh</h3>
+            <p data-i18n="step3Desc">Pilih kualitas dan format yang diinginkan, lalu klik tombol unduh. Selesai!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORMS -->
+    <section class="platforms-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="platTitle">Platform yang Didukung</h2>
+          <p data-i18n="platSubtitle">Kompatibel dengan 13+ platform media sosial dan video terpopuler</p>
+        </div>
+        <div class="platforms-grid">
+          <div class="platform-card"><i class="fa-brands fa-youtube"></i><span>YouTube</span></div>
+          <div class="platform-card"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></div>
+          <div class="platform-card"><i class="fa-brands fa-instagram"></i><span>Instagram</span></div>
+          <div class="platform-card"><i class="fa-brands fa-facebook"></i><span>Facebook</span></div>
+          <div class="platform-card"><i class="fa-brands fa-x-twitter"></i><span>X / Twitter</span></div>
+          <div class="platform-card"><i class="fa-brands fa-pinterest"></i><span>Pinterest</span></div>
+          <div class="platform-card"><i class="fa-brands fa-vimeo"></i><span>Vimeo</span></div>
+          <div class="platform-card"><i class="fa-brands fa-twitch"></i><span>Twitch</span></div>
+          <div class="platform-card"><i class="fa-brands fa-reddit"></i><span>Reddit</span></div>
+          <div class="platform-card"><i class="fa-brands fa-telegram"></i><span>Telegram</span></div>
+          <div class="platform-card"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></div>
+          <div class="platform-card"><i class="fa-brands fa-soundcloud"></i><span>SoundCloud</span></div>
+          <div class="platform-card"><i class="fa-solid fa-circle-play"></i><span>Dailymotion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+      <div class="container cta-content">
+        <h2 data-i18n="ctaTitle">Mulai Unduh Gratis Sekarang</h2>
+        <p data-i18n="ctaDesc">Daftar gratis dan dapatkan 500 kredit setiap bulan. Tidak perlu kartu kredit.</p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary btn-lg" onclick="showModal('registerModal')" data-i18n="ctaBtn">Daftar Gratis</button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('pricing')" data-i18n="ctaPricing">Lihat Paket Harga</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <!-- END PAGE: HOME -->
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: DOWNLOADER ━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-downloader">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1 data-i18n="dlTitle">Pusat Unduhan</h1>
+        <p data-i18n="dlSubtitle">Pilih kategori lalu tempel link untuk mulai mengunduh</p>
+      </div>
+
+      <!-- TABS -->
+      <div class="dl-tabs">
+        <button class="dl-tab active" onclick="setTab('video')" id="tab-video">
+          <i class="fa-solid fa-film"></i> <span data-i18n="tabVideo">Video</span>
+        </button>
+        <button class="dl-tab" onclick="setTab('audio')" id="tab-audio">
+          <i class="fa-solid fa-music"></i> <span data-i18n="tabAudio">Audio</span>
+        </button>
+        <button class="dl-tab" onclick="setTab('image')" id="tab-image">
+          <i class="fa-solid fa-image"></i> <span data-i18n="tabImage">Gambar</span>
+        </button>
+        <button class="dl-tab" onclick="setTab('document')" id="tab-document">
+          <i class="fa-solid fa-file-lines"></i> <span data-i18n="tabDoc">Dokumen</span>
+        </button>
+      </div>
+
+      <!-- DOWNLOAD PANEL -->
+      <div class="dl-panel glass-card">
+        <!-- Credit Display -->
+        <div class="credit-bar" id="creditBar">
+          <div class="credit-info">
+            <i class="fa-solid fa-coins"></i>
+            <span data-i18n="credits">Kredit:</span>
+            <strong id="panelCredits">500</strong>
+          </div>
+          <div class="credit-cost" id="creditCost">
+            <span data-i18n="costLabel">Biaya:</span> <strong id="costValue">15</strong> <span data-i18n="creditsUnit">kredit</span>
+          </div>
+        </div>
+
+        <!-- INPUT AREA -->
+        <div class="input-area">
+          <label class="input-label" data-i18n="inputLabel">URL / Link Konten</label>
+          <div class="url-input-wrap">
+            <i class="fa-solid fa-link input-prefix"></i>
+            <input type="url" id="urlInput" class="url-input" placeholder="https://..." />
+            <button class="btn-icon clear-btn" onclick="clearInput()" title="Hapus"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="input-hint" id="inputHint">
+            <span class="hint-video" data-i18n="hintVideo">Mendukung: YouTube, TikTok, Instagram, Facebook, X, Vimeo, Twitch, Reddit, Telegram, LinkedIn, Pinterest, Dailymotion</span>
+            <span class="hint-audio hidden" data-i18n="hintAudio">Mendukung: YouTube Audio, TikTok Audio, Instagram Reels, Podcast, SoundCloud</span>
+            <span class="hint-image hidden" data-i18n="hintImage">Mendukung: Instagram, Pinterest, Facebook, X, Threads</span>
+            <span class="hint-document hidden" data-i18n="hintDoc">Mendukung: PDF, DOCX, PPTX, XLSX, ZIP dari berbagai sumber</span>
+          </div>
+        </div>
+
+        <!-- COOLDOWN + GENERATE -->
+        <div class="generate-area">
+          <div id="cooldownBar" class="cooldown-bar hidden">
+            <div class="cooldown-fill" id="cooldownFill"></div>
+            <span class="cooldown-text" id="cooldownText">Tunggu 5 detik...</span>
+          </div>
+          <button class="btn btn-primary btn-generate" id="generateBtn" onclick="handleGenerate()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span data-i18n="btnGenerate">Generate</span>
+          </button>
+        </div>
+
+        <!-- RESULT AREA -->
+        <div id="resultArea" class="result-area hidden">
+          <div class="result-card glass-card-inner">
+            <div class="result-media">
+              <img id="resultThumbnail" src="" alt="Thumbnail" class="result-thumbnail" />
+              <div class="result-platform-badge" id="resultPlatformBadge"></div>
+            </div>
+            <div class="result-info">
+              <h3 id="resultTitle" class="result-title"></h3>
+              <div class="result-meta">
+                <span id="resultDuration"><i class="fa-regular fa-clock"></i> <span></span></span>
+                <span id="resultSize"><i class="fa-solid fa-weight-hanging"></i> <span></span></span>
+                <span id="resultPlatform"><i class="fa-solid fa-globe"></i> <span></span></span>
+              </div>
+
+              <!-- FORMAT SELECTOR -->
+              <div class="format-section">
+                <label class="format-label" data-i18n="formatLabel">Pilih Format & Kualitas:</label>
+                <div class="format-grid" id="formatGrid"></div>
+              </div>
+
+              <!-- EXTRA OPTIONS -->
+              <div class="extra-options">
+                <button class="btn btn-sm btn-outline" onclick="showQR()" title="QR Code">
+                  <i class="fa-solid fa-qrcode"></i> QR Code
+                </button>
+                <button class="btn btn-sm btn-outline" onclick="copyLink()" title="Salin Link">
+                  <i class="fa-solid fa-copy"></i> <span data-i18n="copyLink">Salin</span>
+                </button>
+                <button class="btn btn-sm btn-outline" onclick="addBookmark()" title="Bookmark">
+                  <i class="fa-solid fa-bookmark"></i> <span data-i18n="bookmark">Simpan</span>
+                </button>
+              </div>
+
+              <!-- DOWNLOAD BUTTON -->
+              <button class="btn btn-primary btn-download" id="downloadBtn" onclick="startDownload()">
+                <i class="fa-solid fa-download"></i>
+                <span data-i18n="btnDownload">Unduh Sekarang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOWNLOAD MANAGER -->
+        <div id="downloadManager" class="download-manager hidden">
+          <h4 class="dm-title"><i class="fa-solid fa-list-check"></i> Download Manager</h4>
+          <div id="downloadList" class="download-list"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- END PAGE: DOWNLOADER -->
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: DASHBOARD ━━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-dashboard">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1 data-i18n="dashTitle">Dashboard</h1>
+        <p id="dashWelcome">Selamat datang kembali!</p>
+      </div>
+      <div class="dashboard-grid">
+        <!-- Stat Cards -->
+        <div class="dash-stat-card credit-card">
+          <div class="dash-stat-icon"><i class="fa-solid fa-coins"></i></div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-label" data-i18n="dashCredits">Kredit Tersisa</span>
+            <span class="dash-stat-value" id="dashCreditsRemain">500</span>
+          </div>
+          <div class="dash-stat-sub" id="dashCreditsUsed">Terpakai: 0</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon"><i class="fa-solid fa-download"></i></div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-label" data-i18n="dashTotalDl">Total Unduhan</span>
+            <span class="dash-stat-value" id="dashTotalDownloads">0</span>
+          </div>
+          <div class="dash-stat-sub" data-i18n="dashFiles">File diunduh</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-label" data-i18n="dashFavPlatform">Platform Favorit</span>
+            <span class="dash-stat-value" id="dashFavPlatform">—</span>
+          </div>
+          <div class="dash-stat-sub" data-i18n="dashMostUsed">Paling sering digunakan</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="dash-stat-info">
+            <span class="dash-stat-label" data-i18n="dashReset">Reset Kredit</span>
+            <span class="dash-stat-value" id="dashResetDate">—</span>
+          </div>
+          <div class="dash-stat-sub" data-i18n="dashResetDesc">Reset bulanan otomatis</div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-row">
+        <div class="chart-card glass-card">
+          <h3 data-i18n="chartActivity">Aktivitas 7 Hari Terakhir</h3>
+          <canvas id="activityChart" height="200"></canvas>
+        </div>
+        <div class="chart-card glass-card">
+          <h3 data-i18n="chartPlatform">Distribusi Platform</h3>
+          <canvas id="platformChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- RECENT ACTIVITY -->
+      <div class="glass-card recent-activity">
+        <div class="card-header-row">
+          <h3 data-i18n="recentActivity">Aktivitas Kredit Terbaru</h3>
+          <button class="btn btn-sm btn-ghost" onclick="showPage('history')" data-i18n="viewAll">Lihat Semua</button>
+        </div>
+        <div id="activityList" class="activity-list">
+          <div class="empty-state"><i class="fa-solid fa-inbox"></i><p data-i18n="noActivity">Belum ada aktivitas</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- END PAGE: DASHBOARD -->
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: PROFILE ━━━━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-profile">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1 data-i18n="profileTitle">Profil Saya</h1>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-card glass-card">
+          <div class="profile-avatar-big" id="profileAvatarBig">U</div>
+          <div class="profile-name" id="profileName">User</div>
+          <div class="profile-email" id="profileEmail">user@email.com</div>
+          <div class="profile-plan" id="profilePlan"><i class="fa-solid fa-crown"></i> Free</div>
+          <button class="btn btn-primary" onclick="showModal('editProfileModal')" data-i18n="editProfile">Edit Profil</button>
+        </div>
+        <div class="profile-details glass-card">
+          <h3 data-i18n="profileStats">Statistik Akun</h3>
+          <div class="profile-stat-list">
+            <div class="profile-stat-item">
+              <span data-i18n="joinDate">Bergabung</span>
+              <strong id="profileJoinDate">—</strong>
+            </div>
+            <div class="profile-stat-item">
+              <span data-i18n="totalDownloads">Total Unduhan</span>
+              <strong id="profileTotalDl">0</strong>
+            </div>
+            <div class="profile-stat-item">
+              <span data-i18n="creditsUsed">Kredit Terpakai</span>
+              <strong id="profileCreditsUsed">0</strong>
+            </div>
+            <div class="profile-stat-item">
+              <span data-i18n="creditsLeft">Kredit Tersisa</span>
+              <strong id="profileCreditsLeft">500</strong>
+            </div>
+          </div>
+          <div class="credit-progress-wrap">
+            <div class="credit-progress-label">
+              <span data-i18n="creditUsage">Penggunaan Kredit</span>
+              <span id="creditPercent">0%</span>
+            </div>
+            <div class="credit-progress-bar">
+              <div class="credit-progress-fill" id="creditProgressFill" style="width:0%"></div>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-block mt-1" onclick="showPage('pricing')" data-i18n="upgradePlan">Upgrade Paket</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- END PAGE: PROFILE -->
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: HISTORY ━━━━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-history">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1 data-i18n="historyTitle">Riwayat Unduhan</h1>
+        <p data-i18n="historySubtitle">Semua file yang pernah kamu unduh tersimpan di sini</p>
+      </div>
+      <div class="history-toolbar">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="historySearch" placeholder="Cari riwayat..." onkeyup="filterHistory()" data-i18n-placeholder="searchHistory" />
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="clearHistory()" data-i18n="clearHistory">
+          <i class="fa-solid fa-trash"></i> Hapus Semua
+        </button>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="empty-state"><i class="fa-solid fa-folder-open"></i><p data-i18n="noHistory">Belum ada riwayat unduhan</p></div>
+      </div>
+    </div>
+  </div>
+  <!-- END PAGE: HISTORY -->
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: BOOKMARK ━━━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-bookmark">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1 data-i18n="bookmarkTitle">Bookmark</h1>
+        <p data-i18n="bookmarkSubtitle">Link favorit yang kamu simpan</p>
+      </div>
+      <div id="bookmarkList" class="bookmark-list">
+        <div class="empty-state"><i class="fa-solid fa-bookmark"></i><p data-i18n="noBookmark">Belum ada bookmark tersimpan</p></div>
+      </div>
+    </div>
+  </div>
+  <!-- END PAGE: BOOKMARK -->
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: PRICING ━━━━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-pricing">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1 data-i18n="pricingTitle">Pilih Paket Kamu</h1>
+        <p data-i18n="pricingSubtitle">Mulai gratis, upgrade kapan saja. Tanpa biaya tersembunyi.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card glass-card">
+          <div class="pricing-badge" data-i18n="priceFree">Gratis</div>
+          <div class="pricing-name">Free</div>
+          <div class="pricing-price">Rp 0<span>/bulan</span></div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> 500 Kredit/Bulan</li>
+            <li><i class="fa-solid fa-check"></i> Semua Platform</li>
+            <li><i class="fa-solid fa-check"></i> Kualitas hingga 1080p</li>
+            <li><i class="fa-solid fa-check"></i> Download Manager</li>
+            <li><i class="fa-solid fa-xmark dim"></i> Prioritas Server</li>
+            <li><i class="fa-solid fa-xmark dim"></i> API Akses</li>
+          </ul>
+          <button class="btn btn-outline btn-block" onclick="selectPlan('free')" data-i18n="currentPlan">Paket Saat Ini</button>
+        </div>
+        <div class="pricing-card glass-card featured">
+          <div class="pricing-badge popular" data-i18n="pricePop">Terpopuler</div>
+          <div class="pricing-name">Basic</div>
+          <div class="pricing-price">Rp 29.000<span>/bulan</span></div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> 1.000 Kredit/Bulan</li>
+            <li><i class="fa-solid fa-check"></i> Semua Platform</li>
+            <li><i class="fa-solid fa-check"></i> Kualitas hingga 2K</li>
+            <li><i class="fa-solid fa-check"></i> Download Manager</li>
+            <li><i class="fa-solid fa-check"></i> Prioritas Server</li>
+            <li><i class="fa-solid fa-xmark dim"></i> API Akses</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="selectPlan('basic')" data-i18n="chooseBasic">Pilih Basic</button>
+        </div>
+        <div class="pricing-card glass-card">
+          <div class="pricing-badge pro" data-i18n="pricePro">Pro</div>
+          <div class="pricing-name">Pro</div>
+          <div class="pricing-price">Rp 59.000<span>/bulan</span></div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> 3.000 Kredit/Bulan</li>
+            <li><i class="fa-solid fa-check"></i> Semua Platform</li>
+            <li><i class="fa-solid fa-check"></i> Kualitas hingga 4K</li>
+            <li><i class="fa-solid fa-check"></i> Download Manager</li>
+            <li><i class="fa-solid fa-check"></i> Prioritas Server</li>
+            <li><i class="fa-solid fa-check"></i> API Akses</li>
+          </ul>
+          <button class="btn btn-primary btn-block" onclick="selectPlan('pro')" data-i18n="choosePro">Pilih Pro</button>
+        </div>
+        <div class="pricing-card glass-card unlimited">
+          <div class="pricing-badge unlimited-badge" data-i18n="priceUnlimited">Terbaik</div>
+          <div class="pricing-name">Unlimited</div>
+          <div class="pricing-price">Rp 99.000<span>/bulan</span></div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> <strong>∞ Kredit Tak Terbatas</strong></li>
+            <li><i class="fa-solid fa-check"></i> Semua Platform</li>
+            <li><i class="fa-solid fa-check"></i> Kualitas hingga 4K + HDR</li>
+            <li><i class="fa-solid fa-check"></i> Download Manager</li>
+            <li><i class="fa-solid fa-check"></i> Prioritas Tertinggi</li>
+            <li><i class="fa-solid fa-check"></i> API Akses Penuh</li>
+          </ul>
+          <button class="btn btn-primary btn-block glow-btn" onclick="selectPlan('unlimited')" data-i18n="chooseUnlimited">Pilih Unlimited</button>
+        </div>
+      </div>
+      <!-- Rating Section -->
+      <div class="rating-section glass-card">
+        <h3 data-i18n="ratingTitle">Beri Penilaian</h3>
+        <p data-i18n="ratingDesc">Seberapa puas kamu dengan layanan kami?</p>
+        <div class="stars-wrap" id="starsWrap">
+          <i class="fa-regular fa-star star-btn" data-val="1" onclick="setRating(1)"></i>
+          <i class="fa-regular fa-star star-btn" data-val="2" onclick="setRating(2)"></i>
+          <i class="fa-regular fa-star star-btn" data-val="3" onclick="setRating(3)"></i>
+          <i class="fa-regular fa-star star-btn" data-val="4" onclick="setRating(4)"></i>
+          <i class="fa-regular fa-star star-btn" data-val="5" onclick="setRating(5)"></i>
+        </div>
+        <p id="ratingMsg" class="rating-msg"></p>
+      </div>
+    </div>
+  </div>
+  <!-- END PAGE: PRICING -->
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: FAQ ━━━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-faq">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1>FAQ</h1>
+        <p data-i18n="faqSubtitle">Pertanyaan yang sering ditanyakan</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: ABOUT ━━━━━━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-about">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1 data-i18n="aboutTitle">Tentang DOWNLOAD</h1>
+      </div>
+      <div class="about-content glass-card">
+        <div class="about-logo"><i class="fa-solid fa-arrow-down-to-bracket"></i></div>
+        <h2>DOWNLOAD</h2>
+        <p class="about-tagline" data-i18n="tagline">Unduh Video, Musik, Gambar, dan File Dalam Satu Tempat</p>
+        <p data-i18n="aboutDesc1">DOWNLOAD adalah platform unduhan konten digital yang memungkinkan pengguna mengunduh video, audio, gambar, dan dokumen dari berbagai platform media sosial dan situs web secara mudah dan cepat.</p>
+        <p data-i18n="aboutDesc2">Dibangun dengan teknologi modern, DOWNLOAD hadir sebagai solusi all-in-one yang ringan, cepat, dan aman. Platform ini mendukung lebih dari 13 platform populer termasuk YouTube, TikTok, Instagram, dan masih banyak lagi.</p>
+        <div class="about-stats">
+          <div class="about-stat"><span>2024</span><small data-i18n="aboutFounded">Didirikan</small></div>
+          <div class="about-stat"><span>13+</span><small data-i18n="aboutPlatforms">Platform</small></div>
+          <div class="about-stat"><span>850K+</span><small data-i18n="aboutUsers">Pengguna</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PAGE: CONTACT ━━━━━━━━━━━━━━━━━ -->
+  <div class="page" id="page-contact">
+    <div class="container page-container">
+      <div class="page-header">
+        <h1 data-i18n="contactTitle">Hubungi Kami</h1>
+        <p data-i18n="contactSubtitle">Ada pertanyaan? Kami siap membantu</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info glass-card">
+          <h3 data-i18n="contactInfoTitle">Informasi Kontak</h3>
+          <div class="contact-item"><i class="fa-solid fa-envelope"></i><span>support@download.id</span></div>
+          <div class="contact-item"><i class="fa-brands fa-telegram"></i><span>@download_id</span></div>
+          <div class="contact-item"><i class="fa-solid fa-clock"></i><span data-i18n="contactHours">Senin – Jumat, 09.00 – 17.00 WIB</span></div>
+          <div class="contact-socials">
+            <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="contact-form glass-card">
+          <form onsubmit="submitContact(event)">
+            <div class="form-group">
+              <label data-i18n="formName">Nama</label>
+              <input type="text" id="contactName" required placeholder="Nama lengkap kamu" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="formEmail">Email</label>
+              <input type="email" id="contactEmail" required placeholder="email@kamu.com" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="formMessage">Pesan</label>
+              <textarea id="contactMessage" rows="5" required placeholder="Tulis pesanmu di sini..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="formSend">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════ FOOTER ════════════ -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <span class="logo-icon"><i class="fa-solid fa-arrow-down-to-bracket"></i></span>
+        <span class="logo-text">DOWNLOAD</span>
+      </div>
+      <p data-i18n="tagline">Unduh Video, Musik, Gambar, dan File Dalam Satu Tempat</p>
+    </div>
+    <div class="footer-links">
+      <h4 data-i18n="footerProduct">Produk</h4>
+      <a href="#" onclick="showPage('downloader')">Unduh Video</a>
+      <a href="#" onclick="showPage('downloader'); setTab('audio')">Unduh Audio</a>
+      <a href="#" onclick="showPage('downloader'); setTab('image')">Unduh Gambar</a>
+      <a href="#" onclick="showPage('pricing')">Harga</a>
+    </div>
+    <div class="footer-links">
+      <h4 data-i18n="footerCompany">Perusahaan</h4>
+      <a href="#" onclick="showPage('about')" data-i18n="footerAbout">Tentang Kami</a>
+      <a href="#" onclick="showPage('contact')" data-i18n="footerContact">Kontak</a>
+      <a href="#" onclick="showPage('faq')">FAQ</a>
+    </div>
+    <div class="footer-links">
+      <h4 data-i18n="footerLegal">Legal</h4>
+      <a href="#" data-i18n="footerPrivacy">Kebijakan Privasi</a>
+      <a href="#" data-i18n="footerTerms">Syarat Layanan</a>
+      <a href="#" data-i18n="footerCookie">Kebijakan Cookie</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 DOWNLOAD. <span data-i18n="footerRights">Hak cipta dilindungi.</span></p>
+    <p class="footer-note" data-i18n="footerNote">Demo versi — Untuk unduhan nyata diperlukan backend server.</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════ MODALS ════════════ -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay hidden" id="loginModal">
+  <div class="modal glass-card">
+    <button class="modal-close" onclick="closeModal('loginModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-logo"><i class="fa-solid fa-arrow-down-to-bracket"></i></div>
+    <h2 class="modal-title" data-i18n="loginTitle">Masuk ke Akun</h2>
+    <form onsubmit="handleLogin(event)" class="auth-form">
+      <div class="form-group">
+        <label data-i18n="formEmail">Email</label>
+        <input type="email" id="loginEmail" required placeholder="email@kamu.com" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="formPassword">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+          <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)"><i class="fa-regular fa-eye"></i></button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" data-i18n="loginBtn">Masuk</button>
+    </form>
+    <p class="modal-switch">
+      <span data-i18n="noAccount">Belum punya akun?</span>
+      <a href="#" onclick="switchModal('loginModal','registerModal')" data-i18n="registerHere">Daftar di sini</a>
+    </p>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay hidden" id="registerModal">
+  <div class="modal glass-card">
+    <button class="modal-close" onclick="closeModal('registerModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-logo"><i class="fa-solid fa-arrow-down-to-bracket"></i></div>
+    <h2 class="modal-title" data-i18n="registerTitle">Buat Akun Baru</h2>
+    <form onsubmit="handleRegister(event)" class="auth-form">
+      <div class="form-group">
+        <label data-i18n="formName">Nama</label>
+        <input type="text" id="registerName" required placeholder="Nama lengkap kamu" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="formEmail">Email</label>
+        <input type="email" id="registerEmail" required placeholder="email@kamu.com" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="formPassword">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="registerPassword" required placeholder="Min. 8 karakter" minlength="8" />
+          <button type="button" class="pw-toggle" onclick="togglePw('registerPassword', this)"><i class="fa-regular fa-eye"></i></button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" data-i18n="registerBtn">Daftar Gratis</button>
+    </form>
+    <p class="modal-switch">
+      <span data-i18n="hasAccount">Sudah punya akun?</span>
+      <a href="#" onclick="switchModal('registerModal','loginModal')" data-i18n="loginHere">Masuk di sini</a>
+    </p>
+  </div>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div class="modal-overlay hidden" id="editProfileModal">
+  <div class="modal glass-card">
+    <button class="modal-close" onclick="closeModal('editProfileModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h2 class="modal-title" data-i18n="editProfile">Edit Profil</h2>
+    <form onsubmit="saveProfile(event)" class="auth-form">
+      <div class="form-group">
+        <label data-i18n="formName">Nama</label>
+        <input type="text" id="editName" required />
+      </div>
+      <div class="form-group">
+        <label data-i18n="formEmail">Email</label>
+        <input type="email" id="editEmail" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" data-i18n="saveBtn">Simpan</button>
+    </form>
+  </div>
+</div>
+
+<!-- QR MODAL -->
+<div class="modal-overlay hidden" id="qrModal">
+  <div class="modal glass-card">
+    <button class="modal-close" onclick="closeModal('qrModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h2 class="modal-title" data-i18n="qrTitle">QR Code Download</h2>
+    <p data-i18n="qrDesc">Scan QR code ini untuk mengakses link unduhan di perangkat lain.</p>
+    <div id="qrCodeContainer" class="qr-container"></div>
+    <p id="qrLinkText" class="qr-link-text"></p>
+  </div>
+</div>
+
+<!-- PLAN CONFIRM MODAL -->
+<div class="modal-overlay hidden" id="planModal">
+  <div class="modal glass-card">
+    <button class="modal-close" onclick="closeModal('planModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h2 class="modal-title" data-i18n="planTitle">Upgrade Paket</h2>
+    <p id="planModalDesc"></p>
+    <div class="plan-modal-actions">
+      <button class="btn btn-primary btn-block" onclick="confirmPlan()" data-i18n="confirmUpgrade">Konfirmasi Upgrade (Demo)</button>
+      <button class="btn btn-ghost btn-block" onclick="closeModal('planModal')" data-i18n="cancel">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
